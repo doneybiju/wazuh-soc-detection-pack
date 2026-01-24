@@ -1,0 +1,129 @@
+#!/bin/bash
+# SSH Brute-Force Detection Test Commands
+# ATT&CK Technique: T1110.001 - Brute Force: Password Guessing
+# Rule ID: 100200
+
+# ==============================================================================
+# TEST SCENARIO: Simulate SSH brute-force attack
+# ==============================================================================
+
+# PREREQUISITES:
+# - Ubuntu agent with Wazuh installed and connected
+# - SSH service running on Ubuntu agent
+# - Valid username on Ubuntu system (e.g., 'labuser' or 'doney')
+# - Attacker machine (e.g., Kali Linux) with network access to Ubuntu
+
+# ==============================================================================
+# METHOD 1: Manual Failed Login Attempts (Recommended for testing)
+# ==============================================================================
+
+# From attacker machine (Kali Linux), run this command 6 times:
+ssh labuser@10.219.91.187
+
+# When prompted for password, enter INCORRECT password each time
+# Repeat at least 5 times within 2 minutes
+
+# Expected Result:
+# - After 5th failed attempt, Wazuh rule 100200 should trigger
+# - Alert visible in OpenSearch Dashboards within 1-2 minutes
+
+# ==============================================================================
+# METHOD 2: Automated Test with Hydra (Advanced)
+# ==============================================================================
+
+# Install Hydra (if not already installed)
+# sudo apt install hydra -y
+
+# Create password list for testing
+# cat > /tmp/passwords.txt <<EOF
+# wrongpass1
+# wrongpass2
+# wrongpass3
+# wrongpass4
+# wrongpass5
+# EOF
+
+# Run Hydra against target (replace IP and username)
+# hydra -l labuser -P /tmp/passwords.txt ssh://10.219.91.187 -t 1 -w 30
+
+# WARNING: Only use Hydra in your own lab environment!
+
+# ==============================================================================
+# METHOD 3: Simple Bash Loop (Quick Test)
+# ==============================================================================
+
+# This attempts connection but won't actually authenticate
+# Useful for generating auth failure logs quickly
+
+#!/bin/bash
+TARGET_IP="10.219.91.187"
+USERNAME="labuser"
+
+for i in {1..6}; do
+  echo "Attempt $i of 6"
+  sshpass -p "wrongpassword" ssh -o StrictHostKeyChecking=no ${USERNAME}@${TARGET_IP} "echo test" 2>/dev/null
+  sleep 5
+done
+
+# Note: Requires 'sshpass' package
+# Install: sudo apt install sshpass -y
+
+# ==============================================================================
+# VERIFICATION COMMANDS
+# ==============================================================================
+
+# On Ubuntu Agent - Check auth.log for failed attempts
+sudo tail -f /var/log/auth.log | grep "Failed password"
+
+# On Wazuh Manager - Check if rule fired
+sudo grep "100200" /var/ossec/logs/alerts/alerts.json | tail -5
+
+# On Wazuh Manager - Real-time monitoring
+sudo tail -f /var/ossec/logs/alerts/alerts.log | grep "100200"
+
+# ==============================================================================
+# OPENSEARCH DASHBOARDS QUERIES
+# ==============================================================================
+
+# Query to find SSH brute-force alerts:
+# rule.id:100200 AND agent.name:"Ubuntu_Agent"
+
+# Query to see all SSH authentication failures from specific IP:
+# rule.id:5760 AND data.srcip:"10.219.91.159"
+
+# Query to check if successful login occurred after brute-force:
+# rule.groups:"authentication_success" AND data.srcip:"10.219.91.159"
+
+# ==============================================================================
+# CLEANUP (OPTIONAL)
+# ==============================================================================
+
+# If you blocked the source IP during testing, unblock it:
+# sudo ufw delete deny from 10.219.91.159
+
+# Clear test password file:
+# rm /tmp/passwords.txt
+
+# ==============================================================================
+# EXPECTED TIMELINE
+# ==============================================================================
+# T+0s:    First failed SSH attempt
+# T+20s:   Second failed attempt
+# T+40s:   Third failed attempt
+# T+60s:   Fourth failed attempt
+# T+80s:   Fifth failed attempt → Rule 100200 triggers
+# T+90s:   Alert visible in OpenSearch Dashboards
+# T+120s:  If 6th attempt occurs after 2 min window, new correlation starts
+
+# ==============================================================================
+# TROUBLESHOOTING
+# ==============================================================================
+
+# Rule not firing? Check:
+# 1. Verify rule syntax: sudo /var/ossec/bin/wazuh-analysisd -t
+# 2. Restart Wazuh Manager: sudo systemctl restart wazuh-manager
+# 3. Check agent connection: sudo /var/ossec/bin/agent_control -l
+# 4. Verify auth.log is being monitored: sudo grep "auth.log" /var/ossec/etc/ossec.conf
+# 5. Check parent rule (5760) is firing: sudo grep "5760" /var/ossec/logs/alerts/alerts.log
+
+# False positives? See tuning-notes.md for threshold adjustments

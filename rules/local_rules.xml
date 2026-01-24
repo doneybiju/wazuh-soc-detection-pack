@@ -1,0 +1,73 @@
+!-- Local rules -->
+
+<group name="local,custom,">
+
+  <!-- Linux: SSH brute force correlation: 5 auth failures from same srcip in 2 minutes -->
+  <rule id="100200" level="12" frequency="5" timeframe="120">
+    <if_matched_sid>5760</if_matched_sid>
+    <same_source_ip />
+    <description>Linux: SSH brute-force suspected: 5 authentication failures from same source IP in 2 minutes</description>
+    <mitre>
+      <id>T1110.001</id>
+    </mitre>
+    <group>linux,authentication_failed,ssh_bruteforce,attack</group>
+  </rule>
+
+  <!-- Windows: Local user account created (Security EventID 4720) -->
+  <rule id="100210" level="10">
+    <field name="win.system.channel">Security</field>
+    <field name="win.system.eventID">4720</field>
+    <description>Windows: Local user account created (Security EventID 4720)</description>
+    <mitre>
+      <id>T1098</id>
+    </mitre>
+    <group>windows,account_management,attack</group>
+  </rule>
+
+  <!-- Windows: User account enabled (Security EventID 4722) -->
+  <rule id="100212" level="8">
+    <field name="win.system.channel">Security</field>
+    <field name="win.system.eventID">4722</field>
+    <description>Windows: User account enabled (Security EventID 4722)</description>
+    <mitre>
+      <id>T1098</id>
+    </mitre>
+    <group>windows,account_management</group>
+  </rule>
+
+  <!-- Windows: User added to local Administrators group (Security EventID 4732), group SID S-1-5-32-544 -->
+  <rule id="100211" level="12">
+    <field name="win.system.channel">Security</field>
+    <field name="win.system.eventID">4732</field>
+    <field name="win.eventdata.targetSid">S-1-5-32-544</field>
+    <description>Windows: User added to local Administrators group (Security EventID 4732)</description>
+    <mitre>
+      <id>T1098</id>
+    </mitre>
+    <group>windows,privilege_escalation,account_management,attack</group>
+  </rule>
+
+  <!-- Windows: User removed from local Administrators group (Security EventID 4733), group SID S-1-5-32-544 -->
+  <rule id="100213" level="10">
+    <field name="win.system.channel">Security</field>
+    <field name="win.system.eventID">4733</field>
+    <field name="win.eventdata.targetSid">S-1-5-32-544</field>
+    <description>Windows: User removed from local Administrators group (Security EventID 4733)</description>
+    <mitre>
+      <id>T1098</id>
+    </mitre>
+    <group>windows,account_management</group>
+  </rule>
+
+  <!-- Windows Sysmon: Network connection detected (Sysmon EventID 3) -->
+  <rule id="100220" level="3">
+    <decoded_as>windows_eventchannel</decoded_as>
+    <field name="win.system.providerName">Microsoft-Windows-Sysmon</field>
+    <field name="win.system.eventID">3</field>
+    <description>Windows Sysmon: Network connection detected (EventID 3)</description>
+    <group>windows,sysmon,network_connection</group>
+  </rule>
+
+
+
+</group>
