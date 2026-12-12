@@ -19,13 +19,15 @@ A collection of custom detection rules and playbooks for Wazuh SIEM, covering co
 
 ## 📋 Detection Coverage
 
-| Detection                                                           | ATT&CK Technique                           | Severity      | Status    | Data Source         |
-| ------------------------------------------------------------------- | ------------------------------------------ | ------------- | --------- | ------------------- |
-| [SSH Brute-Force](./detections/T1110.001-ssh-bruteforce/)           | T1110.001 - Brute Force: Password Guessing | High (12)     | ✅ Tested | Linux auth.log      |
-| [Windows Account Creation](./detections/T1098-account-creation/)    | T1098 - Account Manipulation               | High (10)     | ✅ Tested | Security Event 4720 |
-| [User Added to Administrators](./detections/T1098-admin-group-add/) | T1098 - Account Manipulation               | Critical (12) | ✅ Tested | Security Event 4732 |
-| [Windows Account Enabled](./detections/T1098-account-enabled/)      | T1098 - Account Manipulation               | Medium (8)    | ✅ Tested | Security Event 4722 |
-| Sysmon Network Connection                                           | T1071.001 - Web Protocols (C2)             | Low (3)       | ✅ Tested | Sysmon Event 3      |
+| Rule | Detection                                                            | ATT&CK Technique                  | Severity     | Data Source                    | Playbook                                               |
+|------|----------------------------------------------------------------------|-----------------------------------|--------------|--------------------------------|--------------------------------------------------------|
+| 100001 | [mshta Execution](./detections/T1218.005-mshta-execution/)          | T1218.005 - Signed Binary Proxy Execution: Mshta | High (10)   | Sysmon EventID 1               | [playbook.md](./detections/T1218.005-mshta-execution/playbook.md) |
+| 100200 | [SSH Brute-Force](./detections/T1110.001-ssh-bruteforce/)            | T1110.001 - Brute Force: Password Guessing | High (12)   | Linux auth.log                 | [playbook.md](./detections/T1110.001-ssh-bruteforce/playbook.md) |
+| 100210 | [Account Creation (4720)](./detections/T1098-account-creation/)     | T1098 - Account Manipulation      | High (10)   | Windows Security Event 4720    | [playbook.md](./detections/T1098-account-creation/playbook.md) |
+| 100211 | [User Added to Administrators (4732)](./detections/T1098-admin-group-add/) | T1098 - Account Manipulation | Critical (12) | Windows Security Event 4732   | [playbook.md](./detections/T1098-admin-group-add/playbook.md) |
+| 100212 | [Account Enabled (4722)](./detections/T1098-account-enabled/)       | T1098 - Account Manipulation      | Medium (8)  | Windows Security Event 4722    | [playbook.md](./detections/T1098-account-enabled/playbook.md) |
+| 100213 | [Admin Group Removal (4733)](./detections/T1098-account-manipulation/) | T1098 - Account Manipulation | High (10)   | Windows Security Event 4733    | [playbook.md](./detections/T1098-account-manipulation/playbook.md) |
+| 100220 | [Sysmon Network Connection (EventID 3)](./detections/T1071-network-connection-sysmon-event3/) | T1071 - Application Layer Protocol | Low (3) | Sysmon EventID 3 | [playbook.md](./detections/T1071-network-connection-sysmon-event3/playbook.md) |
 
 ## 🚀 Quick Start
 

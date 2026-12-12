@@ -70,4 +70,15 @@
 
 
 
+  <!-- Possible malicious mshta execution (LOLBins abuse) -->
+  <rule id="100001" level="10">
+    <field name="win.system.providerName">Microsoft-Windows-Sysmon</field>
+    <field name="win.system.eventID">1</field>
+    <field name="win.eventdata.Image">(?i)mshta.exe</field>
+    <description>Possible malicious mshta execution (LOLBins abuse)</description>
+    <mitre>
+      <id>T1218.005</id>
+    </mitre>
+    <group>windows,process_creation,attack</group>
+  </rule>
 </group>

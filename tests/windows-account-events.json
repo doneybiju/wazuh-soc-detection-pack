@@ -1,0 +1,114 @@
+[
+  {
+    "name": "Windows Security EventID 4720 - Local user account created",
+    "event": {
+      "System": {
+        "Provider": { "Name": "Microsoft-Windows-Security-Auditing", "Guid": "{54849625-5478-4994-A5BA-3E3B0328C30D}" },
+        "EventID": { "Value": 4720 },
+        "TimeCreated": { "SystemTime": "2026-12-12T10:00:00.123456700Z" },
+        "Computer": "WIN-WS-001"
+      },
+      "EventData": {
+        "SubjectUserName": "admin",
+        "SubjectDomainName": "WIN-WS-001",
+        "SubjectSid": "S-1-5-21-1234567890-1234567890-1234567890-500",
+        "TargetUserName": "newuser",
+        "TargetDomainName": "WIN-WS-001",
+        "TargetSid": "S-1-5-21-1234567890-1234567890-1234567890-1002",
+        "SamAccountName": "newuser",
+        "DisplayName": "New User",
+        "UserPrincipalName": "",
+        "SidHistory": "-",
+        "LogonHours": "-",
+        "UserWorkstations": "-",
+        "PasswordLastSet": "-",
+        "AccountExpires": "-",
+        "PrimaryGroupId": "513",
+        "AllowedToDelegateTo": "-",
+        "OldUACValue": "0x0",
+        "NewUACValue": "0x15",
+        "UserAccountControl": "514",
+        "UserParameters": "-",
+        "SidHistory": "-",
+        "LogonScript": "-",
+        "ProfilePath": "-",
+        "HomeDirectory": "-",
+        "HomeDrive": "-",
+        "ServicePrincipalNames": "-"
+      }
+    },
+    "expected_rule_id": "100210",
+    "expected_level": 10
+  },
+  {
+    "name": "Windows Security EventID 4722 - User account enabled",
+    "event": {
+      "System": {
+        "Provider": { "Name": "Microsoft-Windows-Security-Auditing", "Guid": "{54849625-5478-4994-A5BA-3E3B0328C30D}" },
+        "EventID": { "Value": 4722 },
+        "TimeCreated": { "SystemTime": "2026-12-12T10:05:00.123456700Z" },
+        "Computer": "WIN-WS-001"
+      },
+      "EventData": {
+        "SubjectUserName": "admin",
+        "SubjectDomainName": "WIN-WS-001",
+        "SubjectSid": "S-1-5-21-1234567890-1234567890-1234567890-500",
+        "TargetUserName": "disableduser",
+        "TargetDomainName": "WIN-WS-001",
+        "TargetSid": "S-1-5-21-1234567890-1234567890-1234567890-1003"
+      }
+    },
+    "expected_rule_id": "100212",
+    "expected_level": 8
+  },
+  {
+    "name": "Windows Security EventID 4732 - User added to local Administrators",
+    "event": {
+      "System": {
+        "Provider": { "Name": "Microsoft-Windows-Security-Auditing", "Guid": "{54849625-5478-4994-A5BA-3E3B0328C30D}" },
+        "EventID": { "Value": 4732 },
+        "TimeCreated": { "SystemTime": "2026-12-12T10:10:00.123456700Z" },
+        "Computer": "WIN-WS-001"
+      },
+      "EventData": {
+        "SubjectUserName": "admin",
+        "SubjectDomainName": "WIN-WS-001",
+        "SubjectSid": "S-1-5-21-1234567890-1234567890-1234567890-500",
+        "TargetUserName": "jdoe",
+        "TargetDomainName": "WIN-WS-001",
+        "TargetSid": "S-1-5-21-1234567890-1234567890-1234567890-1001",
+        "MemberName": "jdoe",
+        "MemberSid": "S-1-5-21-1234567890-1234567890-1234567890-1001",
+        "GroupName": "Administrators",
+        "GroupSid": "S-1-5-32-544"
+      }
+    },
+    "expected_rule_id": "100211",
+    "expected_level": 12
+  },
+  {
+    "name": "Windows Security EventID 4733 - User removed from local Administrators",
+    "event": {
+      "System": {
+        "Provider": { "Name": "Microsoft-Windows-Security-Auditing", "Guid": "{54849625-5478-4994-A5BA-3E3B0328C30D}" },
+        "EventID": { "Value": 4733 },
+        "TimeCreated": { "SystemTime": "2026-12-12T10:15:00.123456700Z" },
+        "Computer": "WIN-WS-001"
+      },
+      "EventData": {
+        "SubjectUserName": "admin",
+        "SubjectDomainName": "WIN-WS-001",
+        "SubjectSid": "S-1-5-21-1234567890-1234567890-1234567890-500",
+        "TargetUserName": "jdoe",
+        "TargetDomainName": "WIN-WS-001",
+        "TargetSid": "S-1-5-21-1234567890-1234567890-1234567890-1001",
+        "MemberName": "jdoe",
+        "MemberSid": "S-1-5-21-1234567890-1234567890-1234567890-1001",
+        "GroupName": "Administrators",
+        "GroupSid": "S-1-5-32-544"
+      }
+    },
+    "expected_rule_id": "100213",
+    "expected_level": 10
+  }
+]

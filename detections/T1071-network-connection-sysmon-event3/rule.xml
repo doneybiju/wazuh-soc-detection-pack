@@ -1,0 +1,11 @@
+<!-- Windows Sysmon: Network connection detected (Sysmon EventID 3) -->
+<rule id="100220" level="3">
+  <decoded_as>windows_eventchannel</decoded_as>
+  <field name="win.system.providerName">Microsoft-Windows-Sysmon</field>
+  <field name="win.system.eventID">3</field>
+  <description>Windows Sysmon: Network connection detected (EventID 3)</description>
+  <mitre>
+    <id>T1071</id>
+  </mitre>
+  <group>windows,sysmon,network_connection</group>
+</rule>

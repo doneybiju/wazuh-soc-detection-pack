@@ -1,0 +1,11 @@
+<!-- Windows: User removed from local Administrators group (Security EventID 4733), group SID S-1-5-32-544 -->
+<rule id="100213" level="10">
+  <field name="win.system.channel">Security</field>
+  <field name="win.system.eventID">4733</field>
+  <field name="win.eventdata.targetSid">S-1-5-32-544</field>
+  <description>Windows: User removed from local Administrators group (Security EventID 4733)</description>
+  <mitre>
+    <id>T1098</id>
+  </mitre>
+  <group>windows,account_management</group>
+</rule>

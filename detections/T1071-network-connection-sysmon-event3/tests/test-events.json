@@ -1,0 +1,29 @@
+[
+  {
+    "name": "Sysmon network connection - outbound TCP (EventID 3)",
+    "event": {
+      "System": {
+        "Provider": { "Name": "Microsoft-Windows-Sysmon", "Guid": "{5E7EC95E-7E2A-4C2D-8B2A-3D5F6A7B8C9D}" },
+        "EventID": { "Value": 3 },
+        "TimeCreated": { "SystemTime": "2026-12-12T14:50:00.123456700Z" },
+        "Computer": "WIN-WS-001"
+      },
+      "EventData": {
+        "Image": "C:\\Windows\\System32\\svchost.exe",
+        "CommandLine": "svchost.exe -k DcomLaunch",
+        "User": "WIN-WS-001\\SYSTEM",
+        "Protocol": "tcp",
+        "Initiated": "true",
+        "SourceIsIpv6": "false",
+        "SourceIp": "192.168.0.50",
+        "SourcePort": "49201",
+        "SourceHostname": "WIN-WS-001",
+        "DestinationIp": "203.0.113.45",
+        "DestinationPort": "443",
+        "DestinationHostname": "example.com"
+      }
+    },
+    "expected_rule_id": "100220",
+    "expected_level": 3
+  }
+]
